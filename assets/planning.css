@@ -1,5 +1,5 @@
 /* Planning : calendrier mois par mois + tarifs (reprend la charte du site ; thème de Noël compris) */
-:root{--st:#e8872b;--sh:#ecd13c;--sm:#9aab5a;--sb:#8cc4ee;--occupe:#2b3330;--occupe-ink:#fff}
+:root{--st:#e8872b;--sh:#ecd13c;--sm:#9aab5a;--sb:#8cc4ee;--occupe:#76807a;--occupe-ink:#fff}
 html.noel{--st:#ff9a3c;--sh:#ffd54f;--sm:#7fd18b;--sb:#7cc7ff;--occupe:#2f3836;--occupe-ink:#fff}
 .pp{margin:20px 0 28px}
 .pp-nav{display:flex;align-items:center;gap:10px;margin-bottom:14px}
