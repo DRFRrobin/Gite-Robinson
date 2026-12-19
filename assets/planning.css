@@ -1,6 +1,6 @@
 /* Planning : calendrier mois par mois + tarifs (reprend la charte du site ; thème de Noël compris) */
-:root{--st:#e8872b;--sh:#ecd13c;--sm:#9aab5a;--sb:#8cc4ee;--occupe:#76807a;--occupe-ink:#fff}
-html.noel{--st:#ff9a3c;--sh:#ffd54f;--sm:#7fd18b;--sb:#7cc7ff;--occupe:#aeb9b4;--occupe-ink:#16231d}
+:root{--st:#e8872b;--sh:#ecd13c;--sm:#9aab5a;--sb:#8cc4ee;--occupe:#2b3330;--occupe-ink:#fff}
+html.noel{--st:#ff9a3c;--sh:#ffd54f;--sm:#7fd18b;--sb:#7cc7ff;--occupe:#2f3836;--occupe-ink:#fff}
 .pp{margin:20px 0 28px}
 .pp-nav{display:flex;align-items:center;gap:10px;margin-bottom:14px}
 .pp-nav h3{flex:1;margin:0;font-size:1.4rem;text-align:center}
@@ -45,3 +45,4 @@ html.noel .pp .d{color:#0b2a1c}html.noel .pp .d.busy{color:var(--occupe-ink)}
 html.noel .pp .d.xmas{position:relative;box-shadow:0 0 0 2px #ffd54f,0 0 12px 2px rgba(255,213,79,.65)}
 html.noel .pp .d.xmas::after{content:"";position:absolute;right:-7px;top:-11px;width:25px;height:29px;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 28'><g stroke='%23fff8e1' stroke-width='1.6' stroke-linejoin='round'><path d='M12 4 7 11h3L5 18h4l-5 7h16l-5-7h4l-5-7h3z' fill='%232e9e5b'/><rect x='10' y='25' width='4' height='3' fill='%238a5a2b'/></g><path d='M12 0l1.6 3.4 3.7.4-2.8 2.5.8 3.7L12 8l-3.3 2 .8-3.7L6.7 3.8l3.7-.4z' fill='%23ffd54f' stroke='%23b8860b' stroke-width='.6'/><circle cx='9.5' cy='14' r='1.2' fill='%23e53935'/><circle cx='14.5' cy='19' r='1.2' fill='%23ffd54f'/><circle cx='9' cy='21' r='1.1' fill='%2342a5f5'/></svg>") center/contain no-repeat;pointer-events:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.4))}
 @media(max-width:420px){html.noel .pp .d.xmas::after{width:22px;height:26px;right:-6px;top:-10px}}
+html.noel .pp .d.busy,html.noel .pp-legend .o{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.3)}
