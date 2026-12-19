@@ -1,0 +1,26 @@
+name: Mise à jour des plannings
+on:
+  schedule:
+    - cron: "17 * * * *"   # toutes les heures
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: update-planning
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lire les calendriers et les tarifs
+        run: python3 scripts/update_planning.py
+      - name: Enregistrer si des changements
+        run: |
+          if [ -n "$(git status --porcelain data/planning.json)" ]; then
+            git config user.name "planning-bot"
+            git config user.email "planning-bot@users.noreply.github.com"
+            git add data/planning.json
+            git commit -m "Planning : mise à jour automatique"
+            git push
+          fi

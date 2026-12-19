@@ -3,7 +3,7 @@
 Site vitrine des gîtes **La Bouchardière** et **La Bouteillerie** (Gizeux).
 Site statique (HTML / CSS / un peu de JavaScript), sans framework ni étape de build.
 
-**Version actuelle : V2.5**
+**Version actuelle : V2.7**
 
 ## Pages
 
@@ -13,8 +13,8 @@ Site statique (HTML / CSS / un peu de JavaScript), sans framework ni étape de b
 | `bouchardiere.html` | Gîte de la Bouchardière (description, visite 360, planning, vidéo YouTube) |
 | `bouteillerie.html` | Gîte de la Bouteillerie : la maison et le studio (description, visite 360, planning) |
 | `planning.html` | Choix du planning |
-| `planning-bouchardiere.html` | Calendrier et tarifs de la Bouchardière |
-| `planning-bouteillerie.html` | Calendriers et tarifs de la Bouteillerie |
+| `planning-bouchardiere.html` | Calendrier mois par mois et tarifs de la Bouchardière |
+| `planning-bouteillerie.html` | Calendriers et tarifs de la Bouteillerie (maison + studio, et studio seul) |
 | `docs/guide-du-site.pdf` | Guide complet du site (fonctionnement, modification, mise en ligne) |
 
 ## Structure
@@ -54,7 +54,7 @@ Thème saisonnier d'après la charte graphique « Thème Noël » : ciel de nuit
 ## Contenus externes
 
 - **Visites 360** : `https://old.visite360gite.fr/v1/Bou/` et `https://old.visite360gite.fr/v1/Bouteillerie/` (hébergées sur l'hébergement OVH, sous-domaine `old`, comme l'ancien site).
-- **Plannings et tarifs** : intégrés depuis `planning-planning.com`.
+- **Plannings et tarifs** : lus sur `planning-planning.com` (calendriers ICS et tableau des tarifs) et affichés par le site lui-même, voir « Plannings » ci-dessous.
 - **Vidéo** : YouTube (Bouchardière), intégrée en `youtube-nocookie.com`.
 
 ## Prévisualiser en local
@@ -73,12 +73,12 @@ Le site est statique : il suffit de déposer les fichiers (pages `.html` et doss
 
 ## Numéro de version
 
-Règle : **à chaque nouvelle version, on ajoute 0,1** (V1.1 → V1.2 → V1.3 → V1.4 → V1.5 → V1.6 → V1.7 → V1.8 → V1.9 → V2.0 → V2.1 → V2.2 → V2.3 → V2.4 → V2.5 …).
+Règle : **à chaque nouvelle version, on ajoute 0,1** (V1.1 → V1.2 → V1.3 → V1.4 → V1.5 → V1.6 → V1.7 → V1.8 → V1.9 → V2.0 → V2.1 → V2.2 → V2.3 → V2.4 → V2.5 → V2.6 → V2.7 …).
 
-Le numéro est écrit dans le pied de page de chaque page (`<span>V2.5</span>`). Pour le modifier :
+Le numéro est écrit dans le pied de page de chaque page (`<span>V2.7</span>`). Pour le modifier :
 
 ```bash
-sed -i 's#<span>V2.5</span>#<span>V2.6</span>#' *.html
+sed -i 's#<span>V2.7</span>#<span>V2.8</span>#' *.html
 ```
 
 Puis mettre à jour la ligne « Version actuelle » en haut de ce README.
@@ -98,3 +98,14 @@ Le site est servi par GitHub Pages sur `visite360gite.fr` (fichier `CNAME`). Les
 ## Adresses inconnues
 
 `404.html` renvoie vers l'accueil toute adresse qui n'existe pas (par exemple une ancienne adresse de l'ancien site WordPress). Les anciens liens de visite 360 de la forme `visite360gite.fr/v1/...` sont envoyés vers `old.visite360gite.fr/v1/...`.
+
+## Plannings
+
+Les calendriers (1, 2 ou 3 mois selon la largeur de l'écran) et les tarifs sont dessinés par `assets/planning.js` et `assets/planning.css`, à partir de `data/planning.json`.
+
+- **Mise à jour automatique** : `.github/workflows/update-planning.yml` lance `scripts/update_planning.py` toutes les heures. Il lit les calendriers ICS et les tarifs de planning-planning.com et met `data/planning.json` à jour s'il y a du changement. Si une lecture échoue, l'ancienne valeur est conservée. On peut aussi le lancer à la main : onglet Actions → « Mise à jour des plannings » → Run workflow.
+- **Gîtes** : `bouchardiere` (twybpr), `maison` (ynwjdm, maison + studio), `studio` (qcxkkb). Les identifiants sont en haut de `scripts/update_planning.py`.
+- **Dans une page** : `<div class="pp" data-gite="studio"></div>` affiche le calendrier et les tarifs du gîte.
+- **Les réservations** se gèrent toujours sur planning-planning.com : le site les reprend à la prochaine mise à jour.
+- **Noël** : avec le thème de Noël, la case du 25 décembre reçoit un petit sapin doré (`.xmas` dans `planning.css`).
+- Des maquettes des autres propositions (B et C) sont dans `maquettes/planning/`.
