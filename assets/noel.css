@@ -70,6 +70,9 @@ html.noel body.home .nav.scrolled .links a{color:var(--muted)}
 @media(min-width:1101px){
   html.noel body.home .nav{top:34px}
   html.noel body.home .nav.scrolled{top:0}
+  /* la photo d'accueil passe sous la guirlande, qui se pose par-dessus */
+  html.noel body.home{padding-top:0}
+  html.noel body.home .home-hero{margin-top:0}
 }
 @media(max-width:1100px){
   html.noel body.home .nav{background:linear-gradient(180deg,rgba(20,66,48,.9),rgba(10,38,28,.92));border-bottom:1px solid rgba(255,213,79,.4)}
@@ -124,6 +127,7 @@ html.noel footer::before{content:"";position:absolute;left:0;right:0;bottom:calc
 
 /* place réservée au décor de confiserie au-dessus du pied de page */
 html.noel main.wrap{padding-bottom:124px}
-html.noel .actions,html.noel .video{margin-bottom:0}
+html.noel .actions:not(.left){margin-bottom:28px}
+html.noel .video{margin-bottom:0}
 html.noel body.home main.wrap{padding-bottom:32px}
 @media(max-width:700px){html.noel main.wrap{padding-bottom:92px}html.noel body.home main.wrap{padding-bottom:28px}}
