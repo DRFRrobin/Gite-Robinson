@@ -39,6 +39,14 @@
       rows.map(function (t) { var c = { 'très haute': 't', 'haute': 'h', 'moyenne': 'm', 'basse': 'b' }[t.s.replace(' saison', '').toLowerCase()]; return '<tr><th scope="row"><i class="sw s-' + (c || 'm') + '"></i>' + t.s.replace(' saison', '') + '</th><td>' + eur(t.sem) + '</td><td>' + eur(t.we) + '</td><td>' + eur(t.j) + '</td></tr>'; }).join('') + '</tbody></table>';
   }
 
+  /* « 19 décembre 2026 à 14 h 05 » (heure de Paris) */
+  function majTxt(u) {
+    var d = new Date(u);
+    var j = d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Paris' });
+    var h = d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Europe/Paris' }).replace(':', ' h ');
+    return j + ' à ' + h;
+  }
+
   function setup(box, g, updated) {
     var map = days(g.ev || []), sea = seasons(g.saisons), start = new Date(T.getFullYear(), T.getMonth(), 1), nb = 0;
     box.innerHTML = '<div class="pp-nav"><button type="button" class="pp-prev" aria-label="Mois précédents">‹</button><h3 class="pp-range"></h3>' +
@@ -47,8 +55,11 @@
       '<div class="pp-legend"><b>Saisons :</b><span><i class="sw s-t"></i>Très haute</span><span><i class="sw s-h"></i>Haute</span><span><i class="sw s-m"></i>Moyenne</span><span><i class="sw s-b"></i>Basse</span></div>' +
       '<div class="pp-legend"><span><i class="o"></i>Réservé</span><span><i class="p"></i>Départ ou arrivée le même jour (demi-journée)</span></div>' +
       '<div class="pp-tarifs">' + tarifsHtml(g.tarifs) + '</div>' +
-      (updated ? '<p class="pp-note">Calendrier mis à jour le ' + new Date(updated).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) + '.</p>' : '');
-    var months = box.querySelector('.pp-months'), range = box.querySelector('.pp-range'), prev = box.querySelector('.pp-prev');
+      (updated ? '<p class="pp-note">Calendrier mis à jour le ' + majTxt(updated) + '.</p>' : '');
+    /* Année glissante : 12 mois à partir d'aujourd'hui, ou jusqu'à la dernière réservation si elle est plus loin */
+    var lim = new Date(T.getFullYear(), T.getMonth() + 11, 1);
+    (g.ev || []).forEach(function (e) { var d = parse(e[1]); var m = new Date(d.getFullYear(), d.getMonth(), 1); if (m > lim) lim = m; });
+    var months = box.querySelector('.pp-months'), range = box.querySelector('.pp-range'), prev = box.querySelector('.pp-prev'), next = box.querySelector('.pp-next');
     function count() { var w = box.clientWidth; return w >= 940 ? 3 : w >= 600 ? 2 : 1; }
     function render() {
       nb = count();
@@ -69,6 +80,7 @@
       range.textContent = nb > 1 ? MOIS[first.getMonth()] + ' – ' + MOIS[last.getMonth()] + ' ' + last.getFullYear() : '';
       range.hidden = nb === 1;
       prev.disabled = first <= new Date(T.getFullYear(), T.getMonth(), 1);
+      next.disabled = last >= lim;
     }
     function go(k) { start = new Date(start.getFullYear(), start.getMonth() + k * nb, 1); render(); }
     box.querySelector('.pp-prev').onclick = function () { go(-1); };
