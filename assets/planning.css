@@ -1,0 +1,38 @@
+/* Planning : calendrier mois par mois + tarifs (reprend la charte du site ; thème de Noël compris) */
+:root{--libre:#9aab5a;--occupe:#b4533a}
+html.noel{--libre:#7fd18b;--occupe:#ef6f5a}
+.pp{margin:20px 0 28px}
+.pp-nav{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.pp-nav h3{flex:1;margin:0;font-size:1.4rem;text-align:center}
+.pp-nav button{all:unset;cursor:pointer;display:grid;place-items:center;height:46px;min-width:46px;box-sizing:border-box;border-radius:23px;background:var(--surface);border:1.5px solid var(--line);color:var(--ink);font-size:1.3rem;transition:transform .2s}
+.pp-nav button:hover:not([disabled]){transform:scale(1.07)}
+.pp-nav button:focus-visible{outline:3px solid var(--olive);outline-offset:2px}
+.pp-nav button[disabled]{opacity:.35;cursor:default}
+.pp-nav .pp-now{padding:0 16px;font-size:.95rem;font-weight:600}
+.pp-months{display:grid;gap:18px;grid-template-columns:repeat(var(--cols,1),minmax(0,1fr))}
+.pp-month{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);min-width:0}
+.pp-month h4{margin:0 0 10px;text-align:center;font-size:1.25rem;text-transform:capitalize}
+.pp-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.pp-grid .h{text-align:center;font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding-bottom:4px}
+.pp .d{aspect-ratio:1;display:grid;place-items:center;border-radius:9px;font-size:.98rem;font-weight:600;font-variant-numeric:tabular-nums;color:#173b25;background:var(--libre)}
+.pp .d.busy{background:var(--occupe);color:#fff}
+.pp .d.dep{background:linear-gradient(135deg,var(--occupe) 50%,var(--libre) 50%)}
+.pp .d.arr{background:linear-gradient(135deg,var(--libre) 50%,var(--occupe) 50%)}
+.pp .d.past{opacity:.38}
+.pp .d.now{outline:2.5px solid var(--ink);outline-offset:1px}
+.pp .d.e{background:none}
+html.noel .pp .d{color:#0b2a1c}html.noel .pp .d.busy{color:#2b0a05}
+.pp-legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.92rem;color:var(--muted);margin:14px 0}
+.pp-legend i{display:inline-block;width:16px;height:16px;border-radius:5px;vertical-align:-3px;margin-right:6px}
+.pp-legend .l{background:var(--libre)}.pp-legend .o{background:var(--occupe)}.pp-legend .p{background:linear-gradient(135deg,var(--occupe) 50%,var(--libre) 50%)}
+.pp-tarifs{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow);margin-top:20px}
+.pp-tarifs:empty{display:none}
+.pp-tarifs h3{margin:0 0 10px;font-size:1.3rem}
+.pp-tarifs table{width:100%;border-collapse:collapse;font-size:.98rem}
+.pp-tarifs th,.pp-tarifs td{padding:9px 6px;text-align:right;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+.pp-tarifs thead th{border-top:0;font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600}
+.pp-tarifs tbody th{text-align:left;font-weight:600}
+.pp-note{font-size:.85rem;color:var(--muted);margin:12px 2px 0}
+.pp-err{padding:18px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line)}
+@media(max-width:420px){.pp-grid{gap:3px}.pp .d{border-radius:8px}.pp-month{padding:12px 10px}}
+@media(max-width:700px){.pp-tarifs{padding:14px 12px}.pp-tarifs th,.pp-tarifs td{padding:8px 4px;font-size:.92rem}}
