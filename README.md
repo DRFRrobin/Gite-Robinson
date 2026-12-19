@@ -53,7 +53,7 @@ Thème saisonnier d'après la charte graphique « Thème Noël » : ciel de nuit
 
 ## Contenus externes
 
-- **Visites 360** : `https://visite.visite360gite.fr/v1/Bou/` et `https://visite.visite360gite.fr/v1/Bouteillerie/` (hébergées sur l'hébergement OVH, sous-domaine `visite`).
+- **Visites 360** : `https://old.visite360gite.fr/v1/Bou/` et `https://old.visite360gite.fr/v1/Bouteillerie/` (hébergées sur l'hébergement OVH, sous-domaine `old`, comme l'ancien site).
 - **Plannings et tarifs** : intégrés depuis `planning-planning.com`.
 - **Vidéo** : YouTube (Bouchardière), intégrée en `youtube-nocookie.com`.
 
@@ -89,4 +89,4 @@ drfr.robin@gmail.com
 
 ## Nom de domaine (visite360gite.fr)
 
-Le site est servi par GitHub Pages sur `visite360gite.fr` (fichier `CNAME`). Les visites 360 restent sur l'hébergement OVH, accessibles par `visite.visite360gite.fr`. Zone DNS OVH : domaine principal vers les adresses de GitHub Pages (4 `A` : 185.199.108.153 à 185.199.111.153, 4 `AAAA` : 2606:50c0:8000::153 à 8003::153), `www` en CNAME vers `drfrrobin.github.io.`, `visite` vers l'hébergement OVH. Ne pas toucher aux lignes de messagerie.
+Le site est servi par GitHub Pages sur `visite360gite.fr` (fichier `CNAME`). Les visites 360 restent sur l'hébergement OVH, accessibles par `old.visite360gite.fr`. Zone DNS OVH : domaine principal vers les adresses de GitHub Pages (4 `A` : 185.199.108.153 à 185.199.111.153, 4 `AAAA` : 2606:50c0:8000::153 à 8003::153), `www` en CNAME vers `drfrrobin.github.io.`, `old` vers l'hébergement OVH (ancien site). Ne pas toucher aux lignes de messagerie.
