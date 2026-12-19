@@ -1,0 +1,25 @@
+/* Éléments communs aux 3 maquettes du planning (reprennent la charte du site) */
+:root{--libre:#9aab5a;--libre-bg:#e6ecc9;--occupe:#b4533a;--occupe-bg:#f0d9d1;--part:#d9a441}
+html.noel{--libre:#7fd18b;--libre-bg:rgba(127,209,139,.22);--occupe:#ef6f5a;--occupe-bg:rgba(239,111,90,.25);--part:#ffd54f}
+.pp{margin:8px 0 64px}
+.pp-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:8px 0 20px}
+.pp-tabs button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;background:var(--surface);border:1.5px solid var(--line);color:var(--ink);transition:border-color .2s,background .2s,transform .2s}
+.pp-tabs button:hover{transform:translateY(-2px)}
+.pp-tabs button:focus-visible{outline:3px solid var(--olive);outline-offset:2px}
+.pp-tabs button[aria-selected=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+html.noel .pp-tabs button[aria-selected=true]{border-color:#ffd54f;background:rgba(255,213,79,.16);color:#fff8e1}
+.pp-tabs img{width:54px;height:40px;object-fit:cover;border-radius:8px;flex:none}
+.pp-tabs span{display:block;min-width:0}
+.pp-tabs b{display:block;font:700 1.05rem/1.1 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.02em}
+.pp-tabs small{display:block;font-size:.8rem;opacity:.8;margin-top:2px}
+.pp-legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.92rem;color:var(--muted);margin:14px 0}
+.pp-legend i{display:inline-block;width:16px;height:16px;border-radius:5px;vertical-align:-3px;margin-right:6px}
+.pp-legend .l{background:var(--libre)}.pp-legend .o{background:var(--occupe)}.pp-legend .p{background:linear-gradient(135deg,var(--occupe) 50%,var(--libre) 50%)}
+.pp-tarifs{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow);margin-top:26px}
+.pp-tarifs h3{margin:0 0 10px;font-size:1.3rem}
+.pp-tarifs table{width:100%;border-collapse:collapse;font-size:.98rem}
+.pp-tarifs th,.pp-tarifs td{padding:9px 6px;text-align:right;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+.pp-tarifs thead th{border-top:0;font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600}
+.pp-tarifs tbody th{text-align:left;font-weight:600}
+.pp-note{font-size:.85rem;color:var(--muted);margin:12px 2px 0}
+@media(max-width:700px){.pp-tabs{grid-template-columns:1fr}.pp-tabs button{padding:8px 12px}.pp-tarifs{padding:14px 12px}.pp-tarifs th,.pp-tarifs td{padding:8px 4px;font-size:.92rem}}
