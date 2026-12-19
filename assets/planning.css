@@ -17,8 +17,8 @@ html.noel{--st:#ff9a3c;--sh:#ffd54f;--sm:#7fd18b;--sb:#7cc7ff;--occupe:#2f3836;-
 .pp .s-t{--c:var(--st)}.pp .s-h{--c:var(--sh)}.pp .s-m{--c:var(--sm)}.pp .s-b{--c:var(--sb)}
 .pp .d{aspect-ratio:1;display:grid;place-items:center;border-radius:9px;font-size:.98rem;font-weight:600;font-variant-numeric:tabular-nums;color:#1d2b15;background:var(--c,var(--sm))}
 .pp .d.busy{background:var(--occupe);color:var(--occupe-ink)}
-.pp .d.dep{background:linear-gradient(135deg,var(--occupe) 50%,var(--c,var(--sm)) 50%)}
-.pp .d.arr{background:linear-gradient(135deg,var(--c,var(--sm)) 50%,var(--occupe) 50%)}
+.pp .d.dep{background:linear-gradient(135deg,#fff 50%,#000 50%) text,linear-gradient(135deg,var(--occupe) 50%,var(--c,var(--sm)) 50%);-webkit-background-clip:text,border-box;background-clip:text,border-box;-webkit-text-fill-color:transparent;color:transparent}
+.pp .d.arr{background:linear-gradient(135deg,#000 50%,#fff 50%) text,linear-gradient(135deg,var(--c,var(--sm)) 50%,var(--occupe) 50%);-webkit-background-clip:text,border-box;background-clip:text,border-box;-webkit-text-fill-color:transparent;color:transparent}
 .pp .d.past{opacity:.38}
 .pp .d.now{outline:2.5px solid var(--ink);outline-offset:1px}
 .pp .d.e{background:none}
