@@ -3,7 +3,7 @@
 Site vitrine des gîtes **La Bouchardière** et **La Bouteillerie** (Gizeux).
 Site statique (HTML / CSS / un peu de JavaScript), sans framework ni étape de build.
 
-**Version actuelle : V2.6**
+**Version actuelle : V2.7**
 
 ## Pages
 
@@ -73,12 +73,12 @@ Le site est statique : il suffit de déposer les fichiers (pages `.html` et doss
 
 ## Numéro de version
 
-Règle : **à chaque nouvelle version, on ajoute 0,1** (V1.1 → V1.2 → V1.3 → V1.4 → V1.5 → V1.6 → V1.7 → V1.8 → V1.9 → V2.0 → V2.1 → V2.2 → V2.3 → V2.4 → V2.5 → V2.6 …).
+Règle : **à chaque nouvelle version, on ajoute 0,1** (V1.1 → V1.2 → V1.3 → V1.4 → V1.5 → V1.6 → V1.7 → V1.8 → V1.9 → V2.0 → V2.1 → V2.2 → V2.3 → V2.4 → V2.5 → V2.6 → V2.7 …).
 
-Le numéro est écrit dans le pied de page de chaque page (`<span>V2.6</span>`). Pour le modifier :
+Le numéro est écrit dans le pied de page de chaque page (`<span>V2.7</span>`). Pour le modifier :
 
 ```bash
-sed -i 's#<span>V2.6</span>#<span>V2.7</span>#' *.html
+sed -i 's#<span>V2.7</span>#<span>V2.8</span>#' *.html
 ```
 
 Puis mettre à jour la ligne « Version actuelle » en haut de ce README.
@@ -107,4 +107,5 @@ Les calendriers (1, 2 ou 3 mois selon la largeur de l'écran) et les tarifs sont
 - **Gîtes** : `bouchardiere` (twybpr), `maison` (ynwjdm, maison + studio), `studio` (qcxkkb). Les identifiants sont en haut de `scripts/update_planning.py`.
 - **Dans une page** : `<div class="pp" data-gite="studio"></div>` affiche le calendrier et les tarifs du gîte.
 - **Les réservations** se gèrent toujours sur planning-planning.com : le site les reprend à la prochaine mise à jour.
+- **Noël** : avec le thème de Noël, la case du 25 décembre reçoit un petit sapin doré (`.xmas` dans `planning.css`).
 - Des maquettes des autres propositions (B et C) sont dans `maquettes/planning/`.

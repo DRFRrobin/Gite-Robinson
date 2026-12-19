@@ -51,7 +51,7 @@
         for (var e = 0; e < off; e++) out += '<span class="d e"></span>';
         for (var d = 1; d <= dim; d++) {
           var dt = new Date(y, mo, d), s = state(map, iso(dt));
-          out += '<span class="d ' + s + (dt < T ? ' past' : '') + (+dt === +T ? ' now' : '') + '" role="img" aria-label="' + d + ' ' + MOIS[mo] + ' : ' + LAB[s] + '" title="' + LAB[s] + '">' + d + '</span>';
+          out += '<span class="d ' + s + (dt < T ? ' past' : '') + (+dt === +T ? ' now' : '') + (mo === 11 && d === 25 ? ' xmas' : '') + '" role="img" aria-label="' + d + ' ' + MOIS[mo] + ' : ' + LAB[s] + '" title="' + LAB[s] + '">' + d + '</span>';
         }
         out += '</div></section>';
       }
