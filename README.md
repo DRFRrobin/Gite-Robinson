@@ -3,7 +3,7 @@
 Site vitrine des gîtes **La Bouchardière** et **La Bouteillerie** (Gizeux).
 Site statique (HTML / CSS / un peu de JavaScript), sans framework ni étape de build.
 
-**Version actuelle : V2.1**
+**Version actuelle : V2.2**
 
 ## Pages
 
@@ -73,12 +73,12 @@ Le site est statique : il suffit de déposer les fichiers (pages `.html` et doss
 
 ## Numéro de version
 
-Règle : **à chaque nouvelle version, on ajoute 0,1** (V1.1 → V1.2 → V1.3 → V1.4 → V1.5 → V1.6 → V1.7 → V1.8 → V1.9 → V2.0 → V2.1 …).
+Règle : **à chaque nouvelle version, on ajoute 0,1** (V1.1 → V1.2 → V1.3 → V1.4 → V1.5 → V1.6 → V1.7 → V1.8 → V1.9 → V2.0 → V2.1 → V2.2 …).
 
-Le numéro est écrit dans le pied de page de chaque page (`<span>V2.1</span>`). Pour le modifier :
+Le numéro est écrit dans le pied de page de chaque page (`<span>V2.2</span>`). Pour le modifier :
 
 ```bash
-sed -i 's#<span>V2.1</span>#<span>V2.2</span>#' *.html
+sed -i 's#<span>V2.2</span>#<span>V2.3</span>#' *.html
 ```
 
 Puis mettre à jour la ligne « Version actuelle » en haut de ce README.
@@ -90,3 +90,7 @@ drfr.robin@gmail.com
 ## Nom de domaine (visite360gite.fr)
 
 Le site est servi par GitHub Pages sur `visite360gite.fr` (fichier `CNAME`). Les visites 360 restent sur l'hébergement OVH, accessibles par `old.visite360gite.fr`. Zone DNS OVH : domaine principal vers les adresses de GitHub Pages (4 `A` : 185.199.108.153 à 185.199.111.153, 4 `AAAA` : 2606:50c0:8000::153 à 8003::153), `www` en CNAME vers `drfrrobin.github.io.`, `old` vers l'hébergement OVH (ancien site). Ne pas toucher aux lignes de messagerie.
+
+## Image conservée à son ancienne adresse
+
+`wp-content/uploads/2026/05/unnamed.jpg` (grille des tarifs 2026 à 2028) est conservée à son chemin d'origine, car elle est utilisée par des liens extérieurs : `https://visite360gite.fr/wp-content/uploads/2026/05/unnamed.jpg`. Ne pas déplacer ni renommer ce fichier.
