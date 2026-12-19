@@ -24,20 +24,28 @@
     return m;
   }
   function state(m, k) { var c = m[k]; if (!c) return 'free'; return c.am && c.pm ? 'busy' : c.am ? 'dep' : c.pm ? 'arr' : 'free'; }
+  var SAIS = { t: 'très haute saison', h: 'haute saison', m: 'moyenne saison', b: 'basse saison' };
+  /* Saison de chaque jour, d'après data/planning.json (tronçons [début, fin, code]) */
+  function seasons(runs) {
+    var m = {};
+    (runs || []).forEach(function (r) { for (var d = parse(r[0]), e = parse(r[1]); d <= e; d = add(d, 1)) m[iso(d)] = r[2]; });
+    return m;
+  }
   function eur(v) { return v ? v + ' €' : '–'; }
 
   function tarifsHtml(rows) {
     if (!rows || !rows.length) return '';
     return '<h3>Tarifs par période</h3><table><thead><tr><th></th><th>Semaine</th><th>Week-end</th><th>Jour sup.</th></tr></thead><tbody>' +
-      rows.map(function (t) { return '<tr><th scope="row">' + t.s.replace(' saison', '') + '</th><td>' + eur(t.sem) + '</td><td>' + eur(t.we) + '</td><td>' + eur(t.j) + '</td></tr>'; }).join('') + '</tbody></table>';
+      rows.map(function (t) { var c = { 'très haute': 't', 'haute': 'h', 'moyenne': 'm', 'basse': 'b' }[t.s.replace(' saison', '').toLowerCase()]; return '<tr><th scope="row"><i class="sw s-' + (c || 'm') + '"></i>' + t.s.replace(' saison', '') + '</th><td>' + eur(t.sem) + '</td><td>' + eur(t.we) + '</td><td>' + eur(t.j) + '</td></tr>'; }).join('') + '</tbody></table>';
   }
 
   function setup(box, g, updated) {
-    var map = days(g.ev || []), start = new Date(T.getFullYear(), T.getMonth(), 1), nb = 0;
+    var map = days(g.ev || []), sea = seasons(g.saisons), start = new Date(T.getFullYear(), T.getMonth(), 1), nb = 0;
     box.innerHTML = '<div class="pp-nav"><button type="button" class="pp-prev" aria-label="Mois précédents">‹</button><h3 class="pp-range"></h3>' +
       '<button type="button" class="pp-now">Aujourd’hui</button><button type="button" class="pp-next" aria-label="Mois suivants">›</button></div>' +
       '<div class="pp-months"></div>' +
-      '<div class="pp-legend"><span><i class="l"></i>Libre</span><span><i class="o"></i>Réservé</span><span><i class="p"></i>Départ ou arrivée le même jour (demi-journée)</span></div>' +
+      '<div class="pp-legend"><b>Saisons :</b><span><i class="sw s-t"></i>Très haute</span><span><i class="sw s-h"></i>Haute</span><span><i class="sw s-m"></i>Moyenne</span><span><i class="sw s-b"></i>Basse</span></div>' +
+      '<div class="pp-legend"><span><i class="o"></i>Réservé</span><span><i class="p"></i>Départ ou arrivée le même jour (demi-journée)</span></div>' +
       '<div class="pp-tarifs">' + tarifsHtml(g.tarifs) + '</div>' +
       (updated ? '<p class="pp-note">Calendrier mis à jour le ' + new Date(updated).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) + '.</p>' : '');
     var months = box.querySelector('.pp-months'), range = box.querySelector('.pp-range'), prev = box.querySelector('.pp-prev');
@@ -50,8 +58,8 @@
         out += '<section class="pp-month"><h4>' + MOIS[mo] + ' ' + y + '</h4><div class="pp-grid">' + JOURS.map(function (j) { return '<span class="h">' + j + '</span>'; }).join('');
         for (var e = 0; e < off; e++) out += '<span class="d e"></span>';
         for (var d = 1; d <= dim; d++) {
-          var dt = new Date(y, mo, d), s = state(map, iso(dt));
-          out += '<span class="d ' + s + (dt < T ? ' past' : '') + (+dt === +T ? ' now' : '') + (mo === 11 && d === 25 ? ' xmas' : '') + '" role="img" aria-label="' + d + ' ' + MOIS[mo] + ' : ' + LAB[s] + '" title="' + LAB[s] + '">' + d + '</span>';
+          var dt = new Date(y, mo, d), k = iso(dt), s = state(map, k), sn = sea[k] || 'm';
+          out += '<span class="d ' + s + (s !== 'busy' ? ' s-' + sn : '') + (dt < T ? ' past' : '') + (+dt === +T ? ' now' : '') + (mo === 11 && d === 25 ? ' xmas' : '') + '" role="img" aria-label="' + d + ' ' + MOIS[mo] + ' : ' + LAB[s] + (s !== 'busy' ? ', ' + SAIS[sn] : '') + '" title="' + LAB[s] + (s !== 'busy' ? ' – ' + SAIS[sn] : '') + '">' + d + '</span>';
         }
         out += '</div></section>';
       }

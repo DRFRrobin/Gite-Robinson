@@ -3,6 +3,11 @@ on:
   schedule:
     - cron: "17 * * * *"   # toutes les heures
   workflow_dispatch:
+  push:   # se lance tout seul dès que ce workflow ou le script est mis à jour sur main
+    branches: [main]
+    paths:
+      - scripts/update_planning.py
+      - .github/workflows/update-planning.yml
 permissions:
   contents: write
 concurrency:
