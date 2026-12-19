@@ -73,9 +73,9 @@ Le site est statique : il suffit de déposer les fichiers (pages `.html` et doss
 
 ## Numéro de version
 
-Règle : **à chaque nouvelle version, on ajoute 0,1** (V1.1 → V1.2 → V1.3 → V1.4 → V1.5 → V1.6 → V1.7 → V1.8 → V1.9 → V2.0 → V2.1 → V2.2 → V2.3 → V2.4 → V2.5 → V2.6 → V2.7 → V2.8 → V2.9 → V3.0 → V3.1 → V3.2 → V3.3 → V3.4 …).
+Règle : **on ajoute 0,1 seulement quand un lot de modifications est mis en ligne (une PR mergée), et non à chaque petit réglage**. Plusieurs retouches faites avant la mise en ligne comptent pour une seule version. Les changements de documentation seuls n'ont pas de nouvelle version. Historique : (V1.1 → V1.2 → V1.3 → V1.4 → V1.5 → V1.6 → V1.7 → V1.8 → V1.9 → V2.0 → V2.1 → V2.2 → V2.3 → V2.4 → V2.5 → V2.6 → V2.7 → V2.8 → V2.9 → V3.0 → V3.1 → V3.2 → V3.3 → V3.4 …).
 
-Le numéro est écrit dans le pied de page de chaque page (`<span>V2.9</span>`). Pour le modifier :
+Le numéro est écrit dans le pied de page de chaque page (`<span>V3.4</span>`). Pour le modifier :
 
 ```bash
 sed -i 's#<span>V3.4</span>#<span>V3.5</span>#' *.html
