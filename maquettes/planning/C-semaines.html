@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Planning – maquette</title><meta name="description" content="Gîte Robinson – Un gîte pour des vacances">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/style.css"><link rel="stylesheet" href="../../assets/noel.css"><script>!function(){var n=new Date,v;try{v=localStorage.getItem("gite-theme")}catch(e){}if(!v){var m=document.cookie.match(/(?:^|; )gite-theme=([^;]+)/);v=m&&m[1]}if(v==="noel"||(v!=="off-"+n.getFullYear()&&n.getMonth()==11&&n.getDate()<27))document.documentElement.classList.add("noel")}()</script><link rel="stylesheet" href="maquette.css">
+<style>
+.c-sw{display:inline-flex;padding:4px;border-radius:999px;background:var(--surface);border:1.5px solid var(--line);margin-bottom:16px}
+.c-sw button{all:unset;cursor:pointer;padding:10px 22px;border-radius:999px;font-weight:600;color:var(--muted);transition:background .2s,color .2s}
+.c-sw button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+html.noel .c-sw button[aria-pressed=true]{background:#e53935;color:#fff}
+.c-sw button:focus-visible{outline:3px solid var(--olive)}
+.c-rows{display:grid;gap:12px}
+.c-row{display:grid;grid-template-columns:150px 1fr;gap:10px 16px;align-items:start;padding:14px 16px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
+.c-row h3{margin:6px 0 0;font-size:1.25rem;text-transform:capitalize;line-height:1.1}
+.c-row h3 small{display:block;font:500 .8rem 'Barlow',sans-serif;color:var(--muted);text-transform:none;margin-top:3px}
+.c-pills{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}
+.c-p{border-radius:12px;padding:9px 6px;text-align:center;line-height:1.15;font-weight:600;background:var(--libre);color:#173b25;font-size:.98rem}
+.c-p small{display:block;font-weight:500;font-size:.74rem;margin-top:3px;opacity:.85}
+.c-p.busy{background:var(--occupe);color:#fff}
+.c-p.part{background:var(--part);color:#3a2a05}
+.c-p.part small{color:#3a2a05}
+.c-p.past{opacity:.35}
+html.noel .c-p{color:#0b2a1c}html.noel .c-p.busy{color:#2b0a05}
+@media(max-width:700px){.c-row{grid-template-columns:1fr;padding:12px}.c-row h3{margin:0}.c-row h3 small{display:inline;margin-left:8px}.c-pills{grid-template-columns:repeat(3,1fr);gap:6px}.c-p{font-size:.92rem;padding:8px 3px}}
+@media(min-width:1000px){.c-pills{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))}.c-row{grid-template-columns:190px 1fr}}
+</style></head><body>
+<nav class="nav" aria-label="Navigation principale"><div class="wrap"><a class="brand" href="../../index.html" aria-label="Accueil"><img src="../../assets/logo-contour.png" alt="Gîtes La Bouchardière &amp; La Bouteillerie"></a><button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button><div class="links" id="menu"><a href="../../index.html">Home</a><a href="../../bouchardiere.html">Gîte de la Bouchardière</a><a href="../../bouteillerie.html">Gîte de la Bouteillerie</a><a href="../../planning.html" aria-current="page">Planning</a></div></div></nav>
+<header class="title"><div class="wrap"><h1>Planning</h1><hr></div></header><main class="wrap"><div class="pp"><div class="pp-tabs" id="tabs"></div><div class="c-sw" role="group" aria-label="Type de séjour"><button type="button" id="mw" aria-pressed="true">Semaines</button><button type="button" id="mk" aria-pressed="false">Week-ends</button></div>
+<div class="c-rows" id="rows"></div>
+<div class="pp-legend"><span><i class="l"></i>Libre</span><span><i style="background:var(--part)"></i>Partiellement réservé</span><span><i class="o"></i>Réservé</span></div>
+<div class="pp-tarifs" id="tarifs"></div><p class="pp-note">Semaine : du samedi au samedi (7 nuits). Week-end : du vendredi au dimanche (2 nuits).</p></div></main><footer><div class="wrap"><h3>Contact</h3>
+<p>Pour plus d’informations ou pour réserver, veuillez nous contacter de préférence par mail :</p>
+<ul class="contact">
+<li><small>Email</small><a href="mailto:gizeux.robin@wanadoo.fr">gizeux.robin@wanadoo.fr</a></li>
+<li><small>Téléphone fixe</small><a href="tel:0247967266">02 47 96 72 66</a></li>
+<li><small>Portable Robinson Patricia</small><a href="tel:0660112801">06 60 11 28 01</a></li>
+<li><small>Portable Robinson Franck</small><a href="tel:0770598647">07 70 59 86 47</a></li>
+</ul>
+<div class="legal"><span>V2.5</span><button class="noel-btn" type="button" aria-pressed="false" aria-label="Activer le thème de Noël" title="Activer le thème de Noël"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l4 6h-2.2l3.7 5.5h-2.6L18.5 19h-13l3.6-5.5H6.5L10.2 8H8z"/><rect x="10.6" y="19" width="2.8" height="3" rx=".5"/></svg></button></div></div></footer><script src="data.js"></script><script src="core.js"></script><script>(function(){
+var T=PP.today(),mode='w',g,map,HOR=15;
+function render(){
+ var out='',end=new Date(T.getFullYear(),T.getMonth()+HOR,1),byM={};
+ var dow=mode==='w'?6:5,len=mode==='w'?7:2;
+ var d=new Date(T.getFullYear(),T.getMonth(),1);while(d.getDay()!==dow)d=PP.add(d,1);
+ for(;d<end;d=PP.add(d,len===7?7:7)){
+  var nb=0;for(var i=0;i<len;i++)if(PP.nightBusy(map,PP.add(d,i)))nb++;
+  var st=nb===0?'':nb===len?'busy':'part',b=PP.add(d,len);
+  var k=d.getFullYear()*12+d.getMonth();(byM[k]=byM[k]||[]).push({a:d,b:b,st:st,nb:nb,len:len});
+ }
+ Object.keys(byM).sort(function(a,b){return a-b}).forEach(function(k){var m=new Date(Math.floor(k/12),k%12,1),l=byM[k];
+  var free=l.filter(function(x){return!x.st&&x.b>T}).length;
+  out+='<section class="c-row"><h3>'+PP.MOIS[m.getMonth()]+' '+m.getFullYear()+'<small>'+free+' libre'+(free>1?'s':'')+'</small></h3><div class="c-pills">';
+  l.forEach(function(x){var lab=x.a.getDate()+' → '+x.b.getDate()+(x.b.getMonth()!==x.a.getMonth()?' '+PP.MOIS[x.b.getMonth()].slice(0,3)+'.':'');
+   var sub=x.st==='busy'?'Réservé':x.st==='part'?(x.len-x.nb)+' nuit'+(x.len-x.nb>1?'s':'')+' libre'+(x.len-x.nb>1?'s':''):'Libre';
+   out+='<div class="c-p '+x.st+(x.b<=T?' past':'')+'">'+lab+'<small>'+sub+'</small></div>'});
+  out+='</div></section>'});
+ document.getElementById('rows').innerHTML=out;
+}
+function sw(m){mode=m;document.getElementById('mw').setAttribute('aria-pressed',m==='w');document.getElementById('mk').setAttribute('aria-pressed',m==='k');render()}
+document.getElementById('mw').onclick=function(){sw('w')};document.getElementById('mk').onclick=function(){sw('k')};
+PP.tabs(document.getElementById('tabs'),function(k,gg){g=gg;map=PP.days(g);render();PP.tarifs(document.getElementById('tarifs'),g)});
+})();</script><script src="../../assets/main.js" defer></script><script src="../../assets/noel.js" defer></script></body></html>
