@@ -3,7 +3,7 @@
 Site vitrine des gîtes **La Bouchardière** et **La Bouteillerie** (Gizeux).
 Site statique (HTML / CSS / un peu de JavaScript), sans framework ni étape de build.
 
-**Version actuelle : V3.4**
+**Version actuelle : V3.5**
 
 ## Pages
 
@@ -73,12 +73,12 @@ Le site est statique : il suffit de déposer les fichiers (pages `.html` et doss
 
 ## Numéro de version
 
-Règle : **on ajoute 0,1 seulement quand un lot de modifications est mis en ligne (une PR mergée), et non à chaque petit réglage**. Plusieurs retouches faites avant la mise en ligne comptent pour une seule version. Les changements de documentation seuls n'ont pas de nouvelle version. Historique : (V1.1 → V1.2 → V1.3 → V1.4 → V1.5 → V1.6 → V1.7 → V1.8 → V1.9 → V2.0 → V2.1 → V2.2 → V2.3 → V2.4 → V2.5 → V2.6 → V2.7 → V2.8 → V2.9 → V3.0 → V3.1 → V3.2 → V3.3 → V3.4 …).
+Règle : **on ajoute 0,1 seulement quand un lot de modifications est mis en ligne (une PR mergée), et non à chaque petit réglage**. Plusieurs retouches faites avant la mise en ligne comptent pour une seule version. Les changements de documentation seuls n'ont pas de nouvelle version. Historique : (V1.1 → V1.2 → V1.3 → V1.4 → V1.5 → V1.6 → V1.7 → V1.8 → V1.9 → V2.0 → V2.1 → V2.2 → V2.3 → V2.4 → V2.5 → V2.6 → V2.7 → V2.8 → V2.9 → V3.0 → V3.1 → V3.2 → V3.3 → V3.4 → V3.5 …).
 
-Le numéro est écrit dans le pied de page de chaque page (`<span>V3.4</span>`). Pour le modifier :
+Le numéro est écrit dans le pied de page de chaque page (`<span>V3.5</span>`). Pour le modifier :
 
 ```bash
-sed -i 's#<span>V3.4</span>#<span>V3.5</span>#' *.html
+sed -i 's#<span>V3.5</span>#<span>V3.5</span>#' *.html
 ```
 
 Puis mettre à jour la ligne « Version actuelle » en haut de ce README.
@@ -103,7 +103,7 @@ Le site est servi par GitHub Pages sur `visite360gite.fr` (fichier `CNAME`). Les
 
 Les calendriers (1, 2 ou 3 mois selon la largeur de l'écran) et les tarifs sont dessinés par `assets/planning.js` et `assets/planning.css`, à partir de `data/planning.json`.
 
-- **Mise à jour automatique** : `.github/workflows/update-planning.yml` lance `scripts/update_planning.py` toutes les heures. Il lit les calendriers ICS et les tarifs de planning-planning.com et met `data/planning.json` à jour s'il y a du changement. Si une lecture échoue, l'ancienne valeur est conservée. On peut aussi le lancer à la main : onglet Actions → « Mise à jour des plannings » → Run workflow.
+- **Mise à jour automatique** : `.github/workflows/update-planning.yml` lance `scripts/update_planning.py` toutes les heures pile (et à la demi-heure en renfort, car GitHub retarde ou saute parfois des lancements). Il lit les calendriers ICS et les tarifs de planning-planning.com et met `data/planning.json` à jour s'il y a du changement. Si une lecture échoue, l'ancienne valeur est conservée. On peut aussi le lancer à la main : onglet Actions → « Mise à jour des plannings » → Run workflow.
 - **Saisons** : le code couleur (très haute = orange, haute = jaune, moyenne = vert, basse = bleu, réservé = gris) vient des couleurs du calendrier de planning-planning.com, lues par le même programme (`saisons` dans `data/planning.json`). La saison d'un jour réservé n'est pas connue.
 - **Année glissante** : on peut avancer de 12 mois à partir d’aujourd’hui, ou plus loin s’il existe une réservation au-delà (on va alors jusqu’au mois de la dernière réservation). L’heure de la dernière mise à jour (heure de Paris) est affichée sous le calendrier.
 - **Gîtes** : `bouchardiere` (twybpr), `maison` (ynwjdm, maison + studio), `studio` (qcxkkb). Les identifiants sont en haut de `scripts/update_planning.py`.
