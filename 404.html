@@ -3,11 +3,19 @@
 <title>Gîte Robinson</title><meta name="robots" content="noindex">
 <meta http-equiv="refresh" content="1;url=/">
 <script>
-/* Adresse inconnue : retour à l'accueil. Les anciens liens de visite 360 (/v1/...) suivent vers l'ancien hébergement. */
+/* Adresse inconnue : on essaie de deviner la page équivalente du nouveau site à partir des mots de l'ancien lien
+   (ex. /gite-de-la-bouchardiere/, /tarifs/, /planning-bouteillerie/), sinon retour à l'accueil.
+   Les anciens liens de visite 360 (/v1/...) suivent vers l'ancien hébergement. */
 (function () {
   var p = location.pathname, h = location.hostname, base = /github\.io$/.test(h) ? '/Gite-Robinson/' : '/';
-  if (/^\/v1\//.test(p) && h === 'visite360gite.fr') location.replace('https://old.visite360gite.fr' + p + location.search);
-  else location.replace(base);
+  if (/^\/v1\//.test(p) && h === 'visite360gite.fr') { location.replace('https://old.visite360gite.fr' + p + location.search); return; }
+  var q = (decodeURIComponent(p) + ' ' + decodeURIComponent(location.search)).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  var bou = /bouchardiere/.test(q), btl = /bouteillerie|studio/.test(q), plan = /planning|disponib|calendrier|tarif|reserv|agenda|prix/.test(q);
+  var page = '';
+  if (plan) page = bou && !btl ? 'planning-bouchardiere.html' : btl && !bou ? 'planning-bouteillerie.html' : 'planning.html';
+  else if (bou && !btl) page = 'bouchardiere.html';
+  else if (btl && !bou) page = 'bouteillerie.html';
+  location.replace(base + page);
 })();
 </script>
 </head><body style="font-family:sans-serif;background:#f9f3e3;color:#18452c;text-align:center;padding:60px 16px">
