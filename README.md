@@ -3,7 +3,7 @@
 Site vitrine des gîtes **La Bouchardière** et **La Bouteillerie** (Gizeux).
 Site statique (HTML / CSS / un peu de JavaScript), sans framework ni étape de build.
 
-**Version actuelle : V3.6**
+**Version actuelle : V3.8**
 
 ## Pages
 
@@ -73,15 +73,21 @@ Le site est statique : il suffit de déposer les fichiers (pages `.html` et doss
 
 ## Numéro de version
 
-Règle : **on ajoute 0,1 seulement quand un lot de modifications est mis en ligne (une PR mergée), et non à chaque petit réglage**. Plusieurs retouches faites avant la mise en ligne comptent pour une seule version. Les changements de documentation seuls n'ont pas de nouvelle version. Historique : (V1.1 → V1.2 → V1.3 → V1.4 → V1.5 → V1.6 → V1.7 → V1.8 → V1.9 → V2.0 → V2.1 → V2.2 → V2.3 → V2.4 → V2.5 → V2.6 → V2.7 → V2.8 → V2.9 → V3.0 → V3.1 → V3.2 → V3.3 → V3.4 → V3.5 → V3.6 …).
+Règle : **on ajoute 0,1 seulement quand un lot de modifications est mis en ligne (une PR mergée), et non à chaque petit réglage**. Plusieurs retouches faites avant la mise en ligne comptent pour une seule version. Les changements de documentation seuls n'ont pas de nouvelle version. Historique : (V1.1 → V1.2 → V1.3 → V1.4 → V1.5 → V1.6 → V1.7 → V1.8 → V1.9 → V2.0 → V2.1 → V2.2 → V2.3 → V2.4 → V2.5 → V2.6 → V2.7 → V2.8 → V2.9 → V3.0 → V3.1 → V3.2 → V3.3 → V3.4 → V3.5 → V3.6 → V3.7 → V3.8 …).
 
-Le numéro est écrit dans le pied de page de chaque page (`<span>V3.6</span>`). Pour le modifier :
+Le numéro est écrit dans le pied de page de chaque page (`<span>V3.8</span>`). Pour le modifier :
 
 ```bash
-sed -i 's#<span>V3.5</span>#<span>V3.5</span>#' *.html
+sed -i 's#<span>V3.8</span>#<span>V3.9</span>#' *.html
 ```
 
-Puis mettre à jour la ligne « Version actuelle » en haut de ce README.
+Puis mettre à jour la ligne « Version actuelle » en haut de ce README, et le `?v=` des fichiers `assets/…` dans les pages (il force les navigateurs à recharger les styles et scripts à chaque nouvelle version) :
+
+```bash
+sed -i 's#?v=3.8"#?v=3.9"#g' *.html
+```
+
+Les données du planning sont toujours rechargées à chaque visite (jamais gardées en cache).
 
 ## Contact
 
@@ -97,7 +103,7 @@ Le site est servi par GitHub Pages sur `visite360gite.fr` (fichier `CNAME`). Les
 
 ## Adresses inconnues
 
-`404.html` renvoie vers l'accueil toute adresse qui n'existe pas (par exemple une ancienne adresse de l'ancien site WordPress). Les anciens liens de visite 360 de la forme `visite360gite.fr/v1/...` sont envoyés vers `old.visite360gite.fr/v1/...`.
+`404.html` essaie de deviner la page équivalente d'après les mots du lien (bouchardiere → page du gîte de la Bouchardière, bouteillerie ou studio → page de la Bouteillerie, planning / tarif / disponibilité / calendrier / réservation → page du planning correspondant) et renvoie sinon vers l'accueil. Les anciens liens de visite 360 de la forme `visite360gite.fr/v1/...` sont envoyés vers `old.visite360gite.fr/v1/...`.
 
 ## Plannings
 
