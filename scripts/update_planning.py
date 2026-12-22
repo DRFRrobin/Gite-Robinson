@@ -78,9 +78,14 @@ def main():
         except Exception as e:
             errors += 1; print(f"{key}: tarifs non mis à jour ({e})", file=sys.stderr)
         new["gites"][key] = g
-    if json.dumps(new["gites"], sort_keys=True) == json.dumps(old.get("gites"), sort_keys=True):
-        print("Aucun changement."); return 0 if not errors else 0
-    new["updated"] = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    # La date affichée sur le site = dernière exécution réussie (automatique ou lancée à la main),
+    # même si rien n'a changé. En cas d'erreur de lecture, on garde l'ancienne date.
+    if errors:
+        if json.dumps(new["gites"], sort_keys=True) == json.dumps(old.get("gites"), sort_keys=True):
+            print("Aucun changement (erreurs de lecture, date conservée)."); return 0
+        new["updated"] = old.get("updated", "")
+    else:
+        new["updated"] = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     OUT.write_text(json.dumps(new, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print("data/planning.json mis à jour.")
     return 0
