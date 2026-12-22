@@ -91,7 +91,7 @@
     else addEventListener('resize', function () { if (count() !== nb) render(); });
   }
 
-  fetch('data/planning.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
+  fetch('data/planning.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
     boxes.forEach(function (b) { var g = d.gites[b.dataset.gite]; if (g) setup(b, g, d.updated); else b.textContent = ''; });
   }).catch(function () {
     boxes.forEach(function (b) { b.innerHTML = '<p class="pp-err">Le planning est momentanément indisponible. Merci de nous contacter par mail pour connaître les disponibilités.</p>'; });
